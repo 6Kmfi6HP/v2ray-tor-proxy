@@ -14,9 +14,9 @@ services:
     environment:
       - TZ=Asia/Bangkok
     ports:
-      - "0.0.0.0:12345:12345" # xray port
-      - "12410:12410" # edgetunnel port
-      - "12409:12409" # socks5 port
+      - "${TAILSCALE_IP:?set TAILSCALE_IP in .env}:12345:12345"
+      - "${TAILSCALE_IP}:12410:12410"
+      - "${TAILSCALE_IP}:12409:12409"
     logging:
       options:
         max-size: 5m

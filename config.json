@@ -1,488 +1,557 @@
 {
-   "dns": {
-      "servers": [
-         {
+  "dns": {
+    "servers": [
+      {
+        "address": "tor-proxy",
+        "port": 8853
+      },
+      "https://1.0.0.1/dns-query",
+      "https://cloudflare-dns.com/dns-query",
+      "https://dns.google/dns-query"
+    ]
+  },
+  "log": {
+    "loglevel": "warning"
+  },
+  "inbounds": [
+    {
+      "port": 12409,
+      "protocol": "socks",
+      "settings": {
+        "auth": "password",
+        "accounts": [
+          {
+            "user": "user",
+            "pass": "pass"
+          }
+        ],
+        "udp": true,
+        "ip": "127.0.0.1"
+      },
+      "tag": "socks_inbound_proxy"
+    },
+    {
+      "port": 12410,
+      "protocol": "dokodemo-door",
+      "settings": {
+        "address": "cloudflare-dns.com",
+        "port": 443,
+        "network": "tcp,udp"
+      },
+      "tag": "cf_inbound_edgetunnel"
+    },
+    {
+      "port": 12411,
+      "protocol": "dokodemo-door",
+      "settings": {
+        "address": "cloudflare-dns.com",
+        "port": 8443,
+        "network": "tcp,udp"
+      },
+      "tag": "cf_inbound_edgetunnel_8443"
+    },
+    {
+      "port": 12412,
+      "protocol": "dokodemo-door",
+      "settings": {
+        "address": "cloudflare-dns.com",
+        "port": 2053,
+        "network": "tcp,udp"
+      },
+      "tag": "cf_inbound_edgetunnel_2053"
+    },
+    {
+      "port": 12413,
+      "protocol": "dokodemo-door",
+      "settings": {
+        "address": "cloudflare-dns.com",
+        "port": 2096,
+        "network": "tcp,udp"
+      },
+      "tag": "cf_inbound_edgetunnel_2096"
+    },
+    {
+      "port": 12414,
+      "protocol": "dokodemo-door",
+      "settings": {
+        "address": "cloudflare-dns.com",
+        "port": 2087,
+        "network": "tcp,udp"
+      },
+      "tag": "cf_inbound_edgetunnel_2087"
+    },
+    {
+      "port": 12415,
+      "protocol": "dokodemo-door",
+      "settings": {
+        "address": "cloudflare-dns.com",
+        "port": 2083,
+        "network": "tcp,udp"
+      },
+      "tag": "cf_inbound_edgetunnel_2083"
+    },
+    {
+      "port": 12416,
+      "protocol": "dokodemo-door",
+      "settings": {
+        "address": "cloudflare-dns.com",
+        "port": 80,
+        "network": "tcp,udp"
+      },
+      "tag": "cf_inbound_edgetunnel_http"
+    },
+    {
+      "port": 12417,
+      "protocol": "dokodemo-door",
+      "settings": {
+        "address": "cloudflare-dns.com",
+        "port": 8080,
+        "network": "tcp,udp"
+      },
+      "tag": "cf_inbound_edgetunnel_http_8080"
+    },
+    {
+      "port": 12418,
+      "protocol": "dokodemo-door",
+      "settings": {
+        "address": "cloudflare-dns.com",
+        "port": 8880,
+        "network": "tcp,udp"
+      },
+      "tag": "cf_inbound_edgetunnel_http_8880"
+    },
+    {
+      "port": 12419,
+      "protocol": "dokodemo-door",
+      "settings": {
+        "address": "cloudflare-dns.com",
+        "port": 2052,
+        "network": "tcp,udp"
+      },
+      "tag": "cf_inbound_edgetunnel_http_2052"
+    },
+    {
+      "port": 12420,
+      "protocol": "dokodemo-door",
+      "settings": {
+        "address": "cloudflare-dns.com",
+        "port": 2086,
+        "network": "tcp,udp"
+      },
+      "tag": "cf_inbound_edgetunnel_http_2086"
+    },
+    {
+      "port": 12421,
+      "protocol": "dokodemo-door",
+      "settings": {
+        "address": "cloudflare-dns.com",
+        "port": 2082,
+        "network": "tcp,udp"
+      },
+      "tag": "cf_inbound_edgetunnel_http_2082"
+    },
+    {
+      "port": 12345,
+      "tag": "tcp-vless",
+      "protocol": "vless",
+      "settings": {
+        "clients": [
+          {
+            "id": "b72dc4c7-0fb5-8099-1c81-adffdeb9d65c",
+            "flow": "xtls-rprx-vision"
+          }
+        ],
+        "decryption": "none",
+        "fallbacks": [
+          {
+            "dest": 3001
+          },
+          {
+            "path": "/ws",
+            "dest": 3002
+          },
+          {
+            "path": "/vless",
+            "dest": 3003
+          },
+          {
+            "path": "/vmess",
+            "dest": 3004
+          }
+        ]
+      },
+      "streamSettings": {
+        "network": "tcp"
+      }
+    },
+    {
+      "port": 3001,
+      "tag": "vless",
+      "listen": "127.0.0.1",
+      "protocol": "vless",
+      "settings": {
+        "clients": [
+          {
+            "id": "b72dc4c7-0fb5-8099-1c81-adffdeb9d65c"
+          }
+        ],
+        "decryption": "none"
+      },
+      "streamSettings": {
+        "network": "ws",
+        "security": "none"
+      }
+    },
+    {
+      "port": 3002,
+      "tag": "ws-vless",
+      "listen": "127.0.0.1",
+      "protocol": "vless",
+      "settings": {
+        "clients": [
+          {
+            "id": "b72dc4c7-0fb5-8099-1c81-adffdeb9d65c",
+            "level": 0
+          }
+        ],
+        "decryption": "none"
+      },
+      "streamSettings": {
+        "network": "ws",
+        "security": "none",
+        "wsSettings": {
+          "path": "/ws"
+        }
+      },
+      "sniffing": {
+        "enabled": true,
+        "destOverride": [
+          "http",
+          "tls"
+        ],
+        "metadataOnly": false
+      }
+    },
+    {
+      "port": 3003,
+      "tag": "direct-vless",
+      "listen": "127.0.0.1",
+      "protocol": "vless",
+      "settings": {
+        "clients": [
+          {
+            "id": "b72dc4c7-0fb5-8099-1c81-adffdeb9d65c",
+            "level": 0
+          }
+        ],
+        "decryption": "none"
+      },
+      "streamSettings": {
+        "network": "ws",
+        "security": "none",
+        "wsSettings": {
+          "path": "/vless"
+        }
+      },
+      "sniffing": {
+        "enabled": true,
+        "destOverride": [
+          "http",
+          "tls"
+        ],
+        "metadataOnly": false
+      }
+    },
+    {
+      "port": 3004,
+      "tag": "vmess",
+      "listen": "127.0.0.1",
+      "protocol": "vmess",
+      "settings": {
+        "clients": [
+          {
+            "id": "b72dc4c7-0fb5-8099-1c81-adffdeb9d65c",
+            "alterId": 0
+          }
+        ]
+      },
+      "streamSettings": {
+        "network": "ws",
+        "wsSettings": {
+          "path": "/vmess"
+        }
+      },
+      "sniffing": {
+        "enabled": true,
+        "destOverride": [
+          "http",
+          "tls"
+        ],
+        "metadataOnly": false
+      }
+    }
+  ],
+  "outbounds": [
+    {
+      "protocol": "freedom"
+    },
+    {
+      "protocol": "blackhole",
+      "tag": "blocked"
+    },
+    {
+      "protocol": "socks",
+      "tag": "socks_outbound_tor_9150",
+      "settings": {
+        "servers": [
+          {
             "address": "tor-proxy",
-            "port": 8853
-         },
-         "https://1.0.0.1/dns-query",
-         "https://cloudflare-dns.com/dns-query",
-         "https://dns.google/dns-query"
-      ]
-   },
-   "log": {
-      "loglevel": "warning"
-   },
-   "inbounds": [
-      {
-         "port": 12409,
-         "protocol": "socks",
-         "settings": {
-            "auth": "password",
-            "accounts": [
-               {
-                  "user": "user",
-                  "pass": "pass"
-               }
-            ],
-            "udp": true,
-            "ip": "127.0.0.1"
-         },
-         "tag": "socks_inbound_proxy"
-      },
-      {
-         "port": 12410,
-         "protocol": "dokodemo-door",
-         "settings": {
-            "address": "cloudflare-dns.com",
-            "port": 443,
-            "network": "tcp,udp"
-         },
-         "tag": "cf_inbound_edgetunnel"
-      },
-      {
-         "port": 12411,
-         "protocol": "dokodemo-door",
-         "settings": {
-            "address": "cloudflare-dns.com",
-            "port": 8443,
-            "network": "tcp,udp"
-         },
-         "tag": "cf_inbound_edgetunnel_8443"
-      },
-      {
-         "port": 12412,
-         "protocol": "dokodemo-door",
-         "settings": {
-            "address": "cloudflare-dns.com",
-            "port": 2053,
-            "network": "tcp,udp"
-         },
-         "tag": "cf_inbound_edgetunnel_2053"
-      },
-      {
-         "port": 12413,
-         "protocol": "dokodemo-door",
-         "settings": {
-            "address": "cloudflare-dns.com",
-            "port": 2096,
-            "network": "tcp,udp"
-         },
-         "tag": "cf_inbound_edgetunnel_2096"
-      },
-      {
-         "port": 12414,
-         "protocol": "dokodemo-door",
-         "settings": {
-            "address": "cloudflare-dns.com",
-            "port": 2087,
-            "network": "tcp,udp"
-         },
-         "tag": "cf_inbound_edgetunnel_2087"
-      },
-      {
-         "port": 12415,
-         "protocol": "dokodemo-door",
-         "settings": {
-            "address": "cloudflare-dns.com",
-            "port": 2083,
-            "network": "tcp,udp"
-         },
-         "tag": "cf_inbound_edgetunnel_2083"
-      },
-      {
-         "port": 12416,
-         "protocol": "dokodemo-door",
-         "settings": {
-            "address": "cloudflare-dns.com",
-            "port": 80,
-            "network": "tcp,udp"
-         },
-         "tag": "cf_inbound_edgetunnel_http"
-      },
-      {
-         "port": 12417,
-         "protocol": "dokodemo-door",
-         "settings": {
-            "address": "cloudflare-dns.com",
-            "port": 8080,
-            "network": "tcp,udp"
-         },
-         "tag": "cf_inbound_edgetunnel_http_8080"
-      },
-      {
-         "port": 12418,
-         "protocol": "dokodemo-door",
-         "settings": {
-            "address": "cloudflare-dns.com",
-            "port": 8880,
-            "network": "tcp,udp"
-         },
-         "tag": "cf_inbound_edgetunnel_http_8880"
-      },
-      {
-         "port": 12419,
-         "protocol": "dokodemo-door",
-         "settings": {
-            "address": "cloudflare-dns.com",
-            "port": 2052,
-            "network": "tcp,udp"
-         },
-         "tag": "cf_inbound_edgetunnel_http_2052"
-      },
-      {
-         "port": 12420,
-         "protocol": "dokodemo-door",
-         "settings": {
-            "address": "cloudflare-dns.com",
-            "port": 2086,
-            "network": "tcp,udp"
-         },
-         "tag": "cf_inbound_edgetunnel_http_2086"
-      },
-      {
-         "port": 12421,
-         "protocol": "dokodemo-door",
-         "settings": {
-            "address": "cloudflare-dns.com",
-            "port": 2082,
-            "network": "tcp,udp"
-         },
-         "tag": "cf_inbound_edgetunnel_http_2082"
-      },
-      {
-         "port": 12345,
-         "tag": "tcp-vless",
-         "protocol": "vless",
-         "settings": {
-            "clients": [
-               {
-                  "id": "b72dc4c7-0fb5-8099-1c81-adffdeb9d65c",
-                  "flow": "xtls-rprx-vision"
-               }
-            ],
-            "decryption": "none",
-            "fallbacks": [
-               {
-                  "dest": 3001
-               },
-               {
-                  "path": "/ws",
-                  "dest": 3002
-               },
-               {
-                  "path": "/vless",
-                  "dest": 3003
-               },
-               {
-                  "path": "/vmess",
-                  "dest": 3004
-               }
+            "port": 9150,
+            "users": [
+              {
+                "user": "tor9150",
+                "pass": "tor9150"
+              }
             ]
-         },
-         "streamSettings": {
-            "network": "tcp"
-         }
-      },
-      {
-         "port": 3001,
-         "tag": "vless",
-         "listen": "127.0.0.1",
-         "protocol": "vless",
-         "settings": {
-            "clients": [
-               {
-                  "id": "b72dc4c7-0fb5-8099-1c81-adffdeb9d65c"
-               }
-            ],
-            "decryption": "none"
-         },
-         "streamSettings": {
-            "network": "ws",
-            "security": "none"
-         }
-      },
-      {
-         "port": 3002,
-         "tag": "ws-vless",
-         "listen": "127.0.0.1",
-         "protocol": "vless",
-         "settings": {
-            "clients": [
-               {
-                  "id": "b72dc4c7-0fb5-8099-1c81-adffdeb9d65c",
-                  "level": 0
-               }
-            ],
-            "decryption": "none"
-         },
-         "streamSettings": {
-            "network": "ws",
-            "security": "none",
-            "wsSettings": {
-               "path": "/ws"
-            }
-         },
-         "sniffing": {
-            "enabled": true,
-            "destOverride": [
-               "http",
-               "tls"
-            ],
-            "metadataOnly": false
-         }
-      },
-      {
-         "port": 3003,
-         "tag": "direct-vless",
-         "listen": "127.0.0.1",
-         "protocol": "vless",
-         "settings": {
-            "clients": [
-               {
-                  "id": "b72dc4c7-0fb5-8099-1c81-adffdeb9d65c",
-                  "level": 0
-               }
-            ],
-            "decryption": "none"
-         },
-         "streamSettings": {
-            "network": "ws",
-            "security": "none",
-            "wsSettings": {
-               "path": "/vless"
-            }
-         },
-         "sniffing": {
-            "enabled": true,
-            "destOverride": [
-               "http",
-               "tls"
-            ],
-            "metadataOnly": false
-         }
-      },
-      {
-         "port": 3004,
-         "tag": "vmess",
-         "listen": "127.0.0.1",
-         "protocol": "vmess",
-         "settings": {
-            "clients": [
-               {
-                  "id": "b72dc4c7-0fb5-8099-1c81-adffdeb9d65c",
-                  "alterId": 0
-               }
-            ]
-         },
-         "streamSettings": {
-            "network": "ws",
-            "wsSettings": {
-               "path": "/vmess"
-            }
-         },
-         "sniffing": {
-            "enabled": true,
-            "destOverride": [
-               "http",
-               "tls"
-            ],
-            "metadataOnly": false
-         }
+          }
+        ]
       }
-   ],
-   "outbounds": [
-      {
-         "protocol": "freedom"
-      },
-      {
-         "protocol": "blackhole",
-         "tag": "blocked"
-      },
-      {
-         "protocol": "socks",
-         "tag": "socks_outbound_tor_9150",
-         "settings": {
-            "servers": [
-               {
-                  "address": "tor-proxy",
-                  "port": 9150
-               }
+    },
+    {
+      "protocol": "socks",
+      "tag": "socks_outbound_tor_38801",
+      "settings": {
+        "servers": [
+          {
+            "address": "tor-proxy",
+            "port": 38801,
+            "users": [
+              {
+                "user": "tor38801",
+                "pass": "tor38801"
+              }
             ]
-         }
-      },
-      {
-         "protocol": "socks",
-         "tag": "socks_outbound_tor_38801",
-         "settings": {
-            "servers": [
-               {
-                  "address": "tor-proxy",
-                  "port": 38801
-               }
-            ]
-         }
-      },
-      {
-         "protocol": "socks",
-         "tag": "socks_outbound_tor_38802",
-         "settings": {
-            "servers": [
-               {
-                  "address": "tor-proxy",
-                  "port": 38802
-               }
-            ]
-         }
-      },
-      {
-         "protocol": "socks",
-         "tag": "socks_outbound_tor_38803",
-         "settings": {
-            "servers": [
-               {
-                  "address": "tor-proxy",
-                  "port": 38803
-               }
-            ]
-         }
-      },
-      {
-         "protocol": "socks",
-         "tag": "socks_outbound_tor_38804",
-         "settings": {
-            "servers": [
-               {
-                  "address": "tor-proxy",
-                  "port": 38804
-               }
-            ]
-         }
-      },
-      {
-         "protocol": "socks",
-         "tag": "socks_outbound_tor_38805",
-         "settings": {
-            "servers": [
-               {
-                  "address": "tor-proxy",
-                  "port": 38805
-               }
-            ]
-         }
-      },
-      {
-         "protocol": "socks",
-         "tag": "socks_outbound_tor_38806",
-         "settings": {
-            "servers": [
-               {
-                  "address": "tor-proxy",
-                  "port": 38806
-               }
-            ]
-         }
-      },
-      {
-         "protocol": "socks",
-         "tag": "socks_outbound_tor_38807",
-         "settings": {
-            "servers": [
-               {
-                  "address": "tor-proxy",
-                  "port": 38807
-               }
-            ]
-         }
-      },
-      {
-         "protocol": "socks",
-         "tag": "socks_outbound_tor_38808",
-         "settings": {
-            "servers": [
-               {
-                  "address": "tor-proxy",
-                  "port": 38808
-               }
-            ]
-         }
-      },
-      {
-         "protocol": "socks",
-         "tag": "socks_outbound_tor_38809",
-         "settings": {
-            "servers": [
-               {
-                  "address": "tor-proxy",
-                  "port": 38809
-               }
-            ]
-         }
-      },
-      {
-         "protocol": "socks",
-         "tag": "socks_outbound_tor_38810",
-         "settings": {
-            "servers": [
-               {
-                  "address": "tor-proxy",
-                  "port": 38810
-               }
-            ]
-         }
+          }
+        ]
       }
-   ],
-   "routing": {
-      "domainStrategy": "IPIfNonMatch",
-      "balancers": [
-         {
-            "tag": "tor-socks-lb",
-            "selector": [
-               "socks_outbound_tor_9150",
-               "socks_outbound_tor_38801",
-               "socks_outbound_tor_38802",
-               "socks_outbound_tor_38803",
-               "socks_outbound_tor_38804",
-               "socks_outbound_tor_38805",
-               "socks_outbound_tor_38806",
-               "socks_outbound_tor_38807",
-               "socks_outbound_tor_38808",
-               "socks_outbound_tor_38809",
-               "socks_outbound_tor_38810"
+    },
+    {
+      "protocol": "socks",
+      "tag": "socks_outbound_tor_38802",
+      "settings": {
+        "servers": [
+          {
+            "address": "tor-proxy",
+            "port": 38802,
+            "users": [
+              {
+                "user": "tor38802",
+                "pass": "tor38802"
+              }
             ]
-         }
-      ],
-      "rules": [
-         {
-            "type": "field",
-            "balancerTag": "tor-socks-lb",
-            "inboundTag": [
-               "ws-vless",
-               "tcp-vless",
-               "vless",
-               "vmess",
-               "socks_inbound_proxy",
-               "cf_inbound_edgetunnel",
-               "cf_inbound_edgetunnel_8443",
-               "cf_inbound_edgetunnel_2053",
-               "cf_inbound_edgetunnel_2096",
-               "cf_inbound_edgetunnel_2087",
-               "cf_inbound_edgetunnel_2083",
-               "cf_inbound_edgetunnel_http",
-               "cf_inbound_edgetunnel_http_8080",
-               "cf_inbound_edgetunnel_http_8880",
-               "cf_inbound_edgetunnel_http_2052",
-               "cf_inbound_edgetunnel_http_2086",
-               "cf_inbound_edgetunnel_http_2082"
+          }
+        ]
+      }
+    },
+    {
+      "protocol": "socks",
+      "tag": "socks_outbound_tor_38803",
+      "settings": {
+        "servers": [
+          {
+            "address": "tor-proxy",
+            "port": 38803,
+            "users": [
+              {
+                "user": "tor38803",
+                "pass": "tor38803"
+              }
             ]
-         },
-         {
-            "type": "field",
-            "outboundTag": "blocked",
-            "domain": [
-               "geosite:category-ads-all"
+          }
+        ]
+      }
+    },
+    {
+      "protocol": "socks",
+      "tag": "socks_outbound_tor_38804",
+      "settings": {
+        "servers": [
+          {
+            "address": "tor-proxy",
+            "port": 38804,
+            "users": [
+              {
+                "user": "tor38804",
+                "pass": "tor38804"
+              }
             ]
-         }
-      ]
-   }
+          }
+        ]
+      }
+    },
+    {
+      "protocol": "socks",
+      "tag": "socks_outbound_tor_38805",
+      "settings": {
+        "servers": [
+          {
+            "address": "tor-proxy",
+            "port": 38805,
+            "users": [
+              {
+                "user": "tor38805",
+                "pass": "tor38805"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "protocol": "socks",
+      "tag": "socks_outbound_tor_38806",
+      "settings": {
+        "servers": [
+          {
+            "address": "tor-proxy",
+            "port": 38806,
+            "users": [
+              {
+                "user": "tor38806",
+                "pass": "tor38806"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "protocol": "socks",
+      "tag": "socks_outbound_tor_38807",
+      "settings": {
+        "servers": [
+          {
+            "address": "tor-proxy",
+            "port": 38807,
+            "users": [
+              {
+                "user": "tor38807",
+                "pass": "tor38807"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "protocol": "socks",
+      "tag": "socks_outbound_tor_38808",
+      "settings": {
+        "servers": [
+          {
+            "address": "tor-proxy",
+            "port": 38808,
+            "users": [
+              {
+                "user": "tor38808",
+                "pass": "tor38808"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "protocol": "socks",
+      "tag": "socks_outbound_tor_38809",
+      "settings": {
+        "servers": [
+          {
+            "address": "tor-proxy",
+            "port": 38809,
+            "users": [
+              {
+                "user": "tor38809",
+                "pass": "tor38809"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "protocol": "socks",
+      "tag": "socks_outbound_tor_38810",
+      "settings": {
+        "servers": [
+          {
+            "address": "tor-proxy",
+            "port": 38810,
+            "users": [
+              {
+                "user": "tor38810",
+                "pass": "tor38810"
+              }
+            ]
+          }
+        ]
+      }
+    }
+  ],
+  "routing": {
+    "domainStrategy": "IPIfNonMatch",
+    "balancers": [
+      {
+        "tag": "tor-socks-lb",
+        "selector": [
+          "socks_outbound_tor_9150",
+          "socks_outbound_tor_38801",
+          "socks_outbound_tor_38802",
+          "socks_outbound_tor_38803",
+          "socks_outbound_tor_38804",
+          "socks_outbound_tor_38805",
+          "socks_outbound_tor_38806",
+          "socks_outbound_tor_38807",
+          "socks_outbound_tor_38808",
+          "socks_outbound_tor_38809",
+          "socks_outbound_tor_38810"
+        ],
+        "strategy": {
+          "type": "roundRobin"
+        }
+      }
+    ],
+    "rules": [
+      {
+        "type": "field",
+        "balancerTag": "tor-socks-lb",
+        "inboundTag": [
+          "ws-vless",
+          "tcp-vless",
+          "vless",
+          "vmess",
+          "socks_inbound_proxy",
+          "cf_inbound_edgetunnel",
+          "cf_inbound_edgetunnel_8443",
+          "cf_inbound_edgetunnel_2053",
+          "cf_inbound_edgetunnel_2096",
+          "cf_inbound_edgetunnel_2087",
+          "cf_inbound_edgetunnel_2083",
+          "cf_inbound_edgetunnel_http",
+          "cf_inbound_edgetunnel_http_8080",
+          "cf_inbound_edgetunnel_http_8880",
+          "cf_inbound_edgetunnel_http_2052",
+          "cf_inbound_edgetunnel_http_2086",
+          "cf_inbound_edgetunnel_http_2082"
+        ]
+      },
+      {
+        "type": "field",
+        "outboundTag": "blocked",
+        "domain": [
+          "geosite:category-ads-all"
+        ]
+      }
+    ]
+  }
 }
